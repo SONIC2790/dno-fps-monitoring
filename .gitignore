@@ -1,0 +1,14 @@
+bin/
+obj/
+build/
+release/
+Linux/
+installer/PawnIO_setup.exe
+installer/DNO.FPS.wxs
+check.log
+check.png
+*.pdb
+*.user
+*.log
+*.sqlite*
+GIT.md

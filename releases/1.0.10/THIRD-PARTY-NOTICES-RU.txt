@@ -1,0 +1,8 @@
+DNO.FPS 1.0.10 — сторонние компоненты
+
+- LibreHardwareMonitorLib 0.9.6, BlackSharp.Core 1.0.7, DiskInfoToolkit 1.1.2, RAMSPDToolkit-NDD 1.4.2: MPL-2.0, без изменений, отдельные DLL. Соответствующие исходники из точных commit NuGet: архив DNO.FPS-1.0.10-Third-Party-Source.zip.
+- PawnIO.Modules 0.2.2: LGPL-2.1-or-later. Все 12 подписанных модулей в LibreHardwareMonitorLib совпадают с официальным выпуском 0.2.2 по SHA-256. Исходники и скрипты сборки включены. Отдельный драйвер/установщик PawnIO НЕ поставляется; пользователь при необходимости скачивает его с https://pawnio.eu/.
+- Intel PresentMon 2.6.1: MIT и собственные сторонние уведомления, неизменённый отдельный EXE; SHA-256 совпадает с GitHub release v2.6.1.
+- HidSharp 2.6.4: Apache-2.0; Mono.Posix.NETStandard 1.0.0: лицензия Mono (MIT и отдельные BSD уведомления, официальный URL лицензии из NuGet).
+- .NET 8.0.34, WPF и Windows Forms, System.CodeDom 10.0.2, System.Management 10.0.2, System.IO.Ports 10.0.3, System.Threading.AccessControl 10.0.3: MIT и соответствующие сторонние уведомления. Inno Setup: собственная разрешительная лицензия.
+- Архив сторонних исходников должен быть доступен всем получателям бинарных сборок. Собственная лицензия DNO.FPS не ограничивает права получателей на сторонние компоненты.

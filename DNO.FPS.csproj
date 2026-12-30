@@ -1,0 +1,13 @@
+<Project Sdk="Microsoft.NET.Sdk">
+<PropertyGroup><OutputType>WinExe</OutputType><TargetFramework>net8.0-windows</TargetFramework><UseWPF>true</UseWPF><UseWindowsForms>true</UseWindowsForms><RuntimeIdentifier>win-x64</RuntimeIdentifier><PublishSingleFile>false</PublishSingleFile><IncludeNativeLibrariesForSelfExtract>false</IncludeNativeLibrariesForSelfExtract><SelfContained>true</SelfContained><ApplicationIcon>assets\DNO.FPS.ico</ApplicationIcon><ApplicationManifest>app.manifest</ApplicationManifest><Version>1.0.10</Version></PropertyGroup>
+<ItemGroup><Resource Include="assets/DNO.FPS.ico;assets/DNO.FPS.png;assets/dno_logo.png"/><Compile Remove="build/**/*.cs;Linux/**/*.cs;release/**/*.cs;releases/**/*.cs"/><PackageReference Include="LibreHardwareMonitorLib" Version="0.9.6"/><None Update="PresentMon.exe;*-LICENSE*" ExcludeFromSingleFile="true" CopyToOutputDirectory="PreserveNewest"/></ItemGroup>
+</Project>
+
+
+
+
+
+
+
+
+

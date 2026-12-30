@@ -1,0 +1,126 @@
+<Window x:Class="MainWindow" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:shell="clr-namespace:System.Windows.Shell;assembly=PresentationFramework" Title="DNO.FPS" Icon="assets/DNO.FPS.ico" Background="#0C0D10" Foreground="#E6E9ED" FontFamily="Segoe UI" FontSize="12" Width="1160" Height="754" MinWidth="950" MinHeight="570" WindowStartupLocation="CenterScreen">
+<shell:WindowChrome.WindowChrome><shell:WindowChrome CaptionHeight="30" ResizeBorderThickness="5" GlassFrameThickness="0" CornerRadius="0"/></shell:WindowChrome.WindowChrome>
+<Window.Resources>
+<Style TargetType="ComboBoxItem">
+    <Setter Property="Foreground" Value="#E6E9ED"/>
+    <Setter Property="Template">
+        <Setter.Value>
+            <ControlTemplate TargetType="ComboBoxItem">
+                <Border x:Name="item" Background="Transparent" CornerRadius="2" Padding="8,4" MinHeight="28">
+                    <ContentPresenter VerticalAlignment="Center"/>
+                </Border>
+                <ControlTemplate.Triggers>
+                    <Trigger Property="IsHighlighted" Value="True">
+                        <Setter TargetName="item" Property="Background" Value="#262B31"/>
+                    </Trigger>
+                    <Trigger Property="IsSelected" Value="True">
+                        <Setter TargetName="item" Property="Background" Value="#1F4A78"/>
+                    </Trigger>
+                    <Trigger Property="IsEnabled" Value="False">
+                        <Setter Property="Foreground" Value="#4D545D"/>
+                    </Trigger>
+                </ControlTemplate.Triggers>
+            </ControlTemplate>
+        </Setter.Value>
+    </Setter>
+</Style>
+<Style TargetType="ComboBox">
+    <Setter Property="Width" Value="170"/>
+    <Setter Property="Height" Value="28"/>
+    <Setter Property="Foreground" Value="#E6E9ED"/>
+    <Setter Property="Background" Value="#1B1F24"/>
+    <Setter Property="BorderBrush" Value="#3A4049"/>
+    <Setter Property="ScrollViewer.CanContentScroll" Value="False"/>
+    <Setter Property="Template">
+        <Setter.Value>
+            <ControlTemplate TargetType="ComboBox">
+                <Grid>
+                    <Border x:Name="surface" Background="{TemplateBinding Background}"
+                            BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="1" CornerRadius="2"/>
+                    <ToggleButton Focusable="False" ClickMode="Press" Cursor="Hand"
+                                  IsChecked="{Binding IsDropDownOpen, RelativeSource={RelativeSource TemplatedParent}, Mode=TwoWay}">
+                        <ToggleButton.Template>
+                            <ControlTemplate TargetType="ToggleButton"><Border Background="Transparent"/></ControlTemplate>
+                        </ToggleButton.Template>
+                    </ToggleButton>
+                    <DockPanel Margin="10,0" IsHitTestVisible="False">
+                        <Path DockPanel.Dock="Right" Data="M 0,0 L 3.5,3.5 L 7,0" Stroke="#8B939E"
+                              StrokeThickness="1.25" VerticalAlignment="Center" Margin="8,0,1,0"/>
+                        <ContentPresenter Content="{TemplateBinding SelectionBoxItem}" VerticalAlignment="Center"/>
+                    </DockPanel>
+                    <Popup x:Name="PART_Popup" Placement="Bottom" VerticalOffset="4"
+                           PlacementTarget="{Binding RelativeSource={RelativeSource TemplatedParent}}"
+                           IsOpen="{TemplateBinding IsDropDownOpen}" AllowsTransparency="True" Focusable="False">
+                        <Border x:Name="options" Width="{Binding ActualWidth, RelativeSource={RelativeSource TemplatedParent}}"
+                                Background="#1B1F24" BorderBrush="#3A4049" BorderThickness="1" CornerRadius="2" Padding="3">
+                            <ScrollViewer MaxHeight="{TemplateBinding MaxDropDownHeight}" VerticalScrollBarVisibility="Auto">
+                                <ItemsPresenter KeyboardNavigation.DirectionalNavigation="Contained"/>
+                            </ScrollViewer>
+                        </Border>
+                    </Popup>
+                </Grid>
+                <ControlTemplate.Triggers>
+                    <Trigger Property="IsMouseOver" Value="True">
+                        <Setter TargetName="surface" Property="Background" Value="#262B31"/>
+                    </Trigger>
+                    <Trigger Property="IsKeyboardFocusWithin" Value="True">
+                        <Setter TargetName="surface" Property="BorderBrush" Value="#2D8CEB"/>
+                    </Trigger>
+                    <Trigger Property="IsDropDownOpen" Value="True">
+                        <Setter TargetName="surface" Property="BorderBrush" Value="#2D8CEB"/>
+                    </Trigger>
+                    <Trigger Property="IsEnabled" Value="False">
+                        <Setter Property="Opacity" Value=".42"/>
+                    </Trigger>
+                </ControlTemplate.Triggers>
+            </ControlTemplate>
+        </Setter.Value>
+    </Setter>
+</Style>
+<Style TargetType="ScrollBar"><Setter Property="Width" Value="8"/><Setter Property="Template"><Setter.Value><ControlTemplate TargetType="ScrollBar"><Grid Background="#14171B"><Track x:Name="PART_Track" IsDirectionReversed="True" Orientation="Vertical"><Track.Thumb><Thumb><Thumb.Template><ControlTemplate TargetType="Thumb"><Border Background="#3A4049" Margin="1" CornerRadius="2"/></ControlTemplate></Thumb.Template></Thumb></Track.Thumb></Track></Grid></ControlTemplate></Setter.Value></Setter></Style>
+<Style TargetType="Slider"><Setter Property="Template"><Setter.Value><ControlTemplate TargetType="Slider"><Grid Height="20"><Border Background="#3A4049" Height="2"/><Track x:Name="PART_Track"><Track.DecreaseRepeatButton><RepeatButton Command="Slider.DecreaseLarge"><RepeatButton.Template><ControlTemplate TargetType="RepeatButton"><Border Background="Transparent"><Border Height="2" Background="#2D8CEB"/></Border></ControlTemplate></RepeatButton.Template></RepeatButton></Track.DecreaseRepeatButton><Track.IncreaseRepeatButton><RepeatButton Command="Slider.IncreaseLarge" Opacity="0"/></Track.IncreaseRepeatButton><Track.Thumb><Thumb Width="8" Height="16"><Thumb.Template><ControlTemplate TargetType="Thumb"><Border Background="#E6E9ED" CornerRadius="2"/></ControlTemplate></Thumb.Template></Thumb></Track.Thumb></Track></Grid></ControlTemplate></Setter.Value></Setter></Style>
+<Style TargetType="Button">
+<Setter Property="Background" Value="#1B1F24"/><Setter Property="Foreground" Value="#E6E9ED"/><Setter Property="BorderBrush" Value="#3A4049"/><Setter Property="Padding" Value="12,0"/><Setter Property="Height" Value="28"/><Setter Property="Cursor" Value="Hand"/>
+<Setter Property="Template"><Setter.Value><ControlTemplate TargetType="Button">
+<Border x:Name="b" Background="{TemplateBinding Background}" CornerRadius="2" BorderThickness="{TemplateBinding BorderThickness}" BorderBrush="{TemplateBinding BorderBrush}" Padding="{TemplateBinding Padding}"><ContentPresenter VerticalAlignment="Center" HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}"/></Border>
+<ControlTemplate.Triggers>
+<Trigger Property="IsMouseOver" Value="True"><Setter TargetName="b" Property="Background" Value="#262B31"/></Trigger>
+<MultiTrigger><MultiTrigger.Conditions><Condition Property="Tag" Value="close"/><Condition Property="IsMouseOver" Value="True"/></MultiTrigger.Conditions><Setter TargetName="b" Property="Background" Value="#E81123"/></MultiTrigger>
+<Trigger Property="IsPressed" Value="True"><Setter TargetName="b" Property="Background" Value="#1F74C7"/></Trigger>
+<Trigger Property="IsKeyboardFocused" Value="True"><Setter TargetName="b" Property="BorderBrush" Value="#2D8CEB"/></Trigger>
+<Trigger Property="IsEnabled" Value="False"><Setter TargetName="b" Property="Opacity" Value=".42"/></Trigger>
+</ControlTemplate.Triggers></ControlTemplate></Setter.Value></Setter></Style>
+<Style x:Key="wc" TargetType="Button" BasedOn="{StaticResource {x:Type Button}}"><Setter Property="Height" Value="30"/><Setter Property="Width" Value="46"/><Setter Property="Background" Value="Transparent"/><Setter Property="BorderThickness" Value="0"/><Setter Property="FontFamily" Value="Segoe MDL2 Assets"/><Setter Property="Foreground" Value="{Binding Foreground,ElementName=title}"/></Style>
+<Style TargetType="CheckBox"><Setter Property="Cursor" Value="Hand"/><Setter Property="Template"><Setter.Value><ControlTemplate TargetType="CheckBox">
+<Border x:Name="track" Width="34" Height="18" CornerRadius="9" Background="#3A4049" BorderThickness="1" BorderBrush="Transparent"><Ellipse x:Name="thumb" Width="12" Height="12" Fill="#E6E9ED" Margin="2" HorizontalAlignment="Left"/></Border>
+<ControlTemplate.Triggers><Trigger Property="IsChecked" Value="True"><Setter TargetName="track" Property="Background" Value="#2D8CEB"/><Setter TargetName="thumb" Property="HorizontalAlignment" Value="Right"/></Trigger><Trigger Property="IsMouseOver" Value="True"><Setter TargetName="track" Property="BorderBrush" Value="#8B939E"/></Trigger><Trigger Property="IsKeyboardFocused" Value="True"><Setter TargetName="track" Property="BorderBrush" Value="White"/></Trigger><Trigger Property="IsEnabled" Value="False"><Setter TargetName="track" Property="Opacity" Value=".4"/></Trigger></ControlTemplate.Triggers></ControlTemplate></Setter.Value></Setter></Style>
+</Window.Resources>
+<Grid><Grid.RowDefinitions><RowDefinition Height="30"/><RowDefinition Height="50"/><RowDefinition/><RowDefinition Height="46"/></Grid.RowDefinitions>
+<DockPanel><DockPanel.Style><Style TargetType="DockPanel"><Setter Property="Background" Value="Black"/><Setter Property="TextElement.Foreground" Value="White"/><Style.Triggers><DataTrigger Binding="{Binding IsActive,RelativeSource={RelativeSource AncestorType=Window}}" Value="False"><Setter Property="Background" Value="#2B2B2B"/><Setter Property="TextElement.Foreground" Value="#9A9A9A"/></DataTrigger></Style.Triggers></Style></DockPanel.Style>
+<StackPanel DockPanel.Dock="Right" Orientation="Horizontal" shell:WindowChrome.IsHitTestVisibleInChrome="True"><Button Style="{StaticResource wc}" Content="&#xE921;" Click="Min"/><Button Style="{StaticResource wc}" Content="&#xE922;" Click="Max"/><Button Style="{StaticResource wc}" Content="&#xE8BB;" Tag="close" Click="Quit"/></StackPanel>
+<StackPanel Margin="10,0" Orientation="Horizontal"><Image Source="assets/DNO.FPS.ico" Width="16" Height="16" Margin="0,0,8,0"/><TextBlock x:Name="title" VerticalAlignment="Center" FontWeight="SemiBold">DNO.FPS — Мониторинг производительности</TextBlock></StackPanel></DockPanel>
+<Border Grid.Row="1" Background="#14171B" BorderBrush="#2A2F36" BorderThickness="0,0,0,1"><DockPanel>
+<TextBlock Width="202" Margin="16,0,0,0" FontSize="20" VerticalAlignment="Center">DNO<Run Foreground="#2D8CEB" FontWeight="Bold">.FPS</Run></TextBlock>
+<Border DockPanel.Dock="Left" BorderThickness="0,0,0,2" BorderBrush="#2D8CEB" Padding="16,0"><TextBlock VerticalAlignment="Center" FontSize="13">Настройки оверлея</TextBlock></Border>
+<TextBlock DockPanel.Dock="Right" x:Name="clock" Margin="24,0" VerticalAlignment="Center" FontSize="13"/>
+<StackPanel Orientation="Horizontal" HorizontalAlignment="Right"><Ellipse x:Name="dot" Width="7" Height="7" Margin="8,0"/><TextBlock x:Name="state" VerticalAlignment="Center"/></StackPanel>
+</DockPanel></Border>
+<Grid Grid.Row="2"><Grid.ColumnDefinitions><ColumnDefinition Width="218"/><ColumnDefinition Width="1.12*" MinWidth="380"/><ColumnDefinition/></Grid.ColumnDefinitions>
+<Border Background="#14171B" BorderBrush="#2A2F36" BorderThickness="0,0,1,0"><DockPanel>
+<StackPanel DockPanel.Dock="Bottom" Margin="12,8"><StackPanel Orientation="Horizontal"><Button Content="Импорт" Width="92" Click="Import"/><Button Content="Экспорт" Width="92" Margin="8,0,0,0" Click="Export"/></StackPanel><Button Margin="0,8,0,0" Content="Сбросить настройки" Click="Reset"/></StackPanel>
+<ScrollViewer VerticalScrollBarVisibility="Auto"><StackPanel x:Name="nav"/></ScrollViewer></DockPanel></Border>
+<DockPanel x:Name="SettingsPane" Grid.Column="1"><Border DockPanel.Dock="Top" Background="#14171B" Height="52" Padding="20,0"><DockPanel><TextBlock x:Name="heading" FontSize="16" FontWeight="SemiBold" VerticalAlignment="Center"/><TextBlock x:Name="detail" HorizontalAlignment="Right" VerticalAlignment="Center" Foreground="#8B939E" TextTrimming="CharacterEllipsis" Margin="12,0,0,0"/></DockPanel></Border>
+<ScrollViewer x:Name="scroll" VerticalScrollBarVisibility="Auto"><StackPanel x:Name="fields" Margin="20,0,20,16"/></ScrollViewer></DockPanel>
+<Border x:Name="PreviewPane" Grid.Column="2" BorderThickness="1,0,0,0" BorderBrush="#2A2F36"><DockPanel>
+<Border DockPanel.Dock="Top" Height="52" Background="#14171B" Padding="16,0"><DockPanel><TextBlock VerticalAlignment="Center" FontSize="16" FontWeight="SemiBold">Предпросмотр</TextBlock><TextBlock x:Name="kind" VerticalAlignment="Center" HorizontalAlignment="Right" Foreground="#8B939E"/></DockPanel></Border>
+<Border DockPanel.Dock="Bottom" Background="#14171B" Padding="16,10"><TextBlock x:Name="hint" Foreground="#8B939E" TextWrapping="Wrap"/></Border>
+<Grid x:Name="stage" ClipToBounds="True"><Grid.Background><LinearGradientBrush StartPoint="0,0" EndPoint="1,1"><GradientStop Color="#1D3A5C"/><GradientStop Color="#14171B" Offset=".68"/><GradientStop Color="#1B1F24" Offset="1"/></LinearGradientBrush></Grid.Background>
+<Path Stroke="#2D8CEB" Opacity=".22" StrokeThickness="1" Stretch="Fill" Data="M0,65 L100,5 M0,70 L100,10 M0,75 L100,15 M0,80 L100,20 M0,85 L100,25 M0,90 L100,30 M0,95 L100,35 M0,100 L100,40"/>
+<Viewbox x:Name="preview" StretchDirection="DownOnly" Margin="12"/></Grid></DockPanel></Border><Border x:Name="AboutPane" Grid.Column="1" Grid.ColumnSpan="2" Visibility="Collapsed"/></Grid>
+<Border Grid.Row="3" Background="#14171B" BorderThickness="0,1,0,0" BorderBrush="#2A2F36"><DockPanel Margin="16,0">
+<StackPanel Orientation="Horizontal" DockPanel.Dock="Right"><Button Content="Отмена" Width="96" Click="Undo"/><Button Content="Применить" Width="116" Margin="8,0,0,0" Background="#2D8CEB" Foreground="White" Click="Apply"/></StackPanel>
+<TextBlock x:Name="dirty" VerticalAlignment="Center"/><TextBlock x:Name="shortcut" Margin="24,0" VerticalAlignment="Center" Foreground="#8B939E">Ctrl + S   Сохранить      ·      Ctrl + Alt + F10   Оверлей</TextBlock></DockPanel></Border>
+</Grid></Window>
+
+
+
